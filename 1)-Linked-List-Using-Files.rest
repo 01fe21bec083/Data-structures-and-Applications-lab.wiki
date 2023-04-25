@@ -87,54 +87,41 @@ int main()
 void bubblesort(node head1)/*function declaration*/
 
 {
-    int swapped;/*declaring the variable swapped*/
 
-    node ptr1;
+   int t;
+     
+     node temp,cur;
+     
+     temp=head1;
+     
+     while(temp!=NULL)
+        
+     {
+         
+         cur=temp->next;
+     
+         while(cur!=NULL)
+            
+         {
+             
+             if(temp->data>cur->data)
+             
+             {
+                 t=temp->data;
+         
+                 temp->data=cur->data;
+                 
+                 cur->data=t;
+             }
+             
+             cur=cur->next;
+             
+         }
+         
+         temp=temp->next;
+         
+     }
 
-   node lptr = NULL;
-
-    /* Checking for empty list */
-
-    if (head1 == NULL)
-        return;
-
-    do
-
-    {
-        swapped = 0;
-
-        ptr1 = head1;/*assign  head1 pointer to ptr1*/
-
-        while (ptr1->next != lptr)/*traversing linked list upto  ptr1->next becomes NULL */
-
-        {
-            if (ptr1->data > ptr1->next->data)/*checking for condition*/
-
-            {
-                swap(ptr1, ptr1->next);/*swapping the data*/
-
-                swapped = 1;/*assign swapped =1*/
-            }
-
-            ptr1 = ptr1->next;/*moving the ptr1 to next pointer*/
-        }
-
-        lptr = ptr1;
-    }
-
-    while (swapped);/*checking for the condition is swapped is ==1*/
-}
-
-/* function to swap data of two nodes a and b*/
-
-void swap(struct Node *a, struct Node *b)
-
-{
-    int temp = a->data;
-
-    a->data = b->data;
-
-    b->data = temp;
 }
 
 node getnode(node newnode)
